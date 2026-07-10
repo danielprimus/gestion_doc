@@ -1,0 +1,11 @@
+services:
+  api_watermark:
+    build:
+      context: ./api_watermark
+    container_name: gd_api_watermark
+    ports:
+      - "8001:8000"
+    environment:
+      MAX_UPLOAD_MB: "20"
+      WATERMARK_OPACITY: "0.15"
+    restart: unless-stopped
