@@ -11,15 +11,24 @@ class DatabaseSeeder extends Seeder
     use WithoutModelEvents;
 
     /**
-     * Seed the application's database.
+     * Usuarios precargados del sistema 
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+        $usuarios = [
+            ['name' => 'Ana Contreras',   'email' => 'ana@gestiondoc.test'],
+            ['name' => 'Bruno Diaz',      'email' => 'bruno@gestiondoc.test'],
+            ['name' => 'Carla Estevez',   'email' => 'carla@gestiondoc.test'],
+        ];
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        foreach ($usuarios as $u) {
+            User::firstOrCreate(
+                ['email' => $u['email']],
+                [
+                    'name'     => $u['name'],
+                    'password' => '12345678',
+                ]
+            );
+        }
     }
 }
