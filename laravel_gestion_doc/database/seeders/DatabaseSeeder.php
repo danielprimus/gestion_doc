@@ -22,7 +22,8 @@ class DatabaseSeeder extends Seeder
         ];
 
         foreach ($usuarios as $u) {
-            User::firstOrCreate(
+
+            User::updateOrCreate(
                 ['email' => $u['email']],
                 [
                     'name'     => $u['name'],
