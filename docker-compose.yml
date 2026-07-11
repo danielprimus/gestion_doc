@@ -35,8 +35,13 @@ services:
         condition: service_healthy
       api_watermark:
         condition: service_healthy
-    env_file:
-      - ./laravel_gestion_doc/.env
+    environment:
+      DB_CONNECTION: pgsql
+      DB_HOST: postgres
+      DB_PORT: "5432"
+      DB_DATABASE: ${DB_DATABASE}
+      DB_USERNAME: ${DB_USERNAME}
+      DB_PASSWORD: ${DB_PASSWORD}
     restart: unless-stopped
 
   nginx:
