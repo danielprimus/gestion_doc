@@ -6,7 +6,9 @@
 
 <nav class="navbar navbar-dark bg-dark">
     <div class="container">
-        <span class="navbar-brand mb-0">Gestión Documentos Marca de Agua</span>
+    <span class="navbar-brand mb-0">
+       <i class="bi bi-droplet-half"></i> Gestión Documentos Marca de Agua
+        </span>
         <div class="d-flex align-items-center">
             <span class="navbar-text text-light me-3">{{ auth()->user()->name }}</span>
             <form method="POST" action="{{ route('logout') }}">
@@ -52,7 +54,7 @@
                             <label for="imagen" class="form-label">Seleccionar archivo</label>
                             <input type="file" class="form-control" id="imagen" name="imagen" required  accept="image/png,image/jpeg">
                         </div>
-            <button type="submit" class="btn btn-primary mt-4">Agregar Timbre</button>
+            <button type="submit" class="btn btn-primary mt-4">Agregar Timbre  <i class="bi bi-droplet-half"></i></button>
         </form>
     </div>
    </div>

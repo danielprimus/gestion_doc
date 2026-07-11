@@ -8,7 +8,7 @@
         <div class="col-md-5 col-lg-4">
             <div class="card shadow-sm mt-5">
                 <div class="card-body p-4">
-                    <h1 class="h4 mb-4 text-center">Gestión Documentos Marca de agua</h1>
+                    <h1 class="h4 mb-4 text-center"><i class="bi bi-droplet-half"></i>  Marca de agua</h1>
 
                     {{-- Errores de validación o credenciales incorrectas --}}
                     @if ($errors->any())

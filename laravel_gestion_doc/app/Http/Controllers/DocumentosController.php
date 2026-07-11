@@ -15,7 +15,7 @@ class DocumentosController extends Controller
      */
     public function index()
     {
-       $documentos = Documentos::where('user_id', auth()->id())->latest()->paginate(2);
+       $documentos = Documentos::where('user_id', auth()->id())->latest()->paginate(5);
        return view('documentos.index', compact('documentos'));
     }
 

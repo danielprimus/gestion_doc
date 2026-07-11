@@ -5,7 +5,9 @@
 @section('content')
 <nav class="navbar navbar-dark bg-dark">
     <div class="container">
-        <span class="navbar-brand mb-0">Gestión Documentos Marca de Agua</span>
+        <span class="navbar-brand mb-0">
+       <i class="bi bi-droplet-half"></i> Gestión Documentos Marca de Agua
+        </span>
         <div class="d-flex align-items-center">
             <span class="navbar-text text-light me-3">{{ auth()->user()->name }}</span>
             <form method="POST" action="{{ route('logout') }}">
@@ -20,7 +22,7 @@
     <div class="d-flex justify-content-between align-items-center mb-3">
         <h1 class="h3 mb-0">Mis documentos</h1>
         {{-- El boton de registrar se conectará--}}
-        <a href="{{ url('/documentos/create') }}" ><button class="btn btn-primary">Registrar documento</button></a> 
+        <a href="{{ url('/documentos/create') }}" ><button class="btn btn-primary">Registrar documento <i class="bi bi-plus-lg"></i> </button></a> 
 
     </div>
 
@@ -56,16 +58,18 @@
            <td>  {{ $doc->nombre_archivo }}</td>
            <td>  {{ number_format($doc->tamano / 1024, 1) }} KB</td>
            <td>  {{ $doc->estado }}</td>
-           <td> <a href="{{ route('documentos.descargar', $doc->id) }}" title="descargar pdf"><button>PDF</button> </a>
-
+           <td> 
+            
+           <div class="d-flex justify-content-center">
+           <a href="{{ route('documentos.descargar', $doc->id) }}" title="descargar pdf" ><button class="btn btn-sm btn-primary m-1">PDF <i class="bi bi-download"></i></button> </a>
 
             <form method="POST" action="{{ route('documentos.destroy', $doc->id) }}"
                 onsubmit="return confirm('¿Eliminar el documento {{ $doc->nombre }}?')">
                 @csrf
                 @method('DELETE')
-                <button type="submit" class="btn btn-sm btn-danger">Eliminar</button>
+                <button type="submit" title="Eliminar" class="btn btn-sm btn-danger m-1">Eliminar <i class="bi bi-trash"></i></button>
             </form>
-
+            <div>
             </td>
            </tr> 
            @empty   
