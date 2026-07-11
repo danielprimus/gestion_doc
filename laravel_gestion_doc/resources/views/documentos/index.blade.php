@@ -24,7 +24,7 @@
     </div>
 
     <div class="alert alert-info">
-        Autenticación funcionando.
+        Autenticaciónok
     </div>
 </div>
 @endsection
