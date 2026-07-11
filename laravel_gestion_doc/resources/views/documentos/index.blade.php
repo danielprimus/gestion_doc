@@ -27,4 +27,23 @@
         Autenticaciónok
     </div>
 </div>
+
+<div class="container mt-4">
+    <table class="table table-striped">
+    <thead>
+        <tr>   
+            <th>titulos 0</th> 
+            <th>titulos 1</th> 
+            <th>titulos 2</th> 
+</tr>
+    </thead> 
+    <tbody>
+       <tr>
+       <td> datos  0 </td> 
+       <td> datos  1 </td> 
+       <td> datos   2</td> 
+       </tr> 
+</tbody>
+    </table>
+</div>
 @endsection
