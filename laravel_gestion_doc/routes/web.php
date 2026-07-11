@@ -18,8 +18,7 @@ Route::middleware('guest')->group(function () {
 
 Route::middleware('auth')->group(function () {
     Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
-    Route::resource('archivar', DocumentosController::class)->only(['index', 'create', 'store', 'destroy']);;
-    Route::get('/documentos', function () {
-        return view('documentos.index');
-    })->name('documentos.index');
+    Route::resource('documentos', DocumentosController::class)->only(['index', 'create', 'store', 'destroy']);
+    Route::get('documentos/{id}/descargar', [DocumentosController::class, 'descargar'])
+    ->name('documentos.descargar');
 });

@@ -15,7 +15,8 @@ class DocumentosController extends Controller
      */
     public function index()
     {
-        return Documentos::all();
+       $documentos = Documentos::where('user_id', auth()->id())->latest()->paginate(2);
+       return view('documentos.index', compact('documentos'));
     }
 
     /**
@@ -23,8 +24,8 @@ class DocumentosController extends Controller
      */
     public function create()
     {  
-        $var = json_encode(['12']);
-        return view('documentos.create', compact('var'));
+        
+        return view('documentos.create');
     }
 
     /**
@@ -103,7 +104,7 @@ class DocumentosController extends Controller
             $docuemntoNuevo->nombre_archivo = $nombreArchivo;
             $docuemntoNuevo->ruta_archivo = $ruta;
             $docuemntoNuevo->tamano =  Storage::disk('local')->size($ruta);
-            $docuemntoNuevo->estado = 'procesado';
+            $docuemntoNuevo->estado = 'Procesado';
             $docuemntoNuevo->save();
 
             DB::commit();
@@ -160,6 +161,42 @@ class DocumentosController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+        try{
+
+            $documento = Documentos::where('id', $id)
+            ->where('user_id', auth()->id())
+            ->firstOrFail();
+
+            Storage::disk('local')->delete($documento->ruta_archivo);
+
+            $documento->delete();
+
+            return redirect()->route('documentos.index')
+            ->with('success', 'Documento eliminado correctamente.');
+
+        }catch(\Throwable  $e){
+           Log::error('Error al eliminar el documento', [
+                'id'    => $id,
+                'error' => $e->getMessage(),
+            ]);
+            return back()->with('error', 'No se pudo eliminar el documento.');
+        }
+    }
+
+    public function descargar($id)
+    {
+        // firstOrFail fuera de try: si no es del usuario o no existe, 404 limpio
+        $documento = Documentos::where('id', $id)
+            ->where('user_id', auth()->id())
+            ->firstOrFail();
+
+        if (! Storage::disk('local')->exists($documento->ruta_archivo)) {
+            return back()->with('error', 'El archivo no se encuentra disponible.');
+        }
+
+        return Storage::disk('local')->download(
+            $documento->ruta_archivo,
+            $documento->nombre_archivo
+        );
     }
 }

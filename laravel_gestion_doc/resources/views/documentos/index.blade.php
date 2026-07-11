@@ -20,30 +20,69 @@
     <div class="d-flex justify-content-between align-items-center mb-3">
         <h1 class="h3 mb-0">Mis documentos</h1>
         {{-- El boton de registrar se conectará--}}
-        <button class="btn btn-primary" disabled>Registrar documento</button>
+        <a href="{{ url('/documentos/create') }}" ><button class="btn btn-primary">Registrar documento</button></a> 
+
     </div>
 
-    <div class="alert alert-info">
-        Autenticaciónok
+@if (session('error'))
+    <div class="alert alert-danger">
+        {{ session('error') }}
     </div>
+@endif
+
+@if (session('success'))
+    <div class="alert alert-success">
+        {{ session('success') }}
+    </div>
+@endif
 </div>
 
 <div class="container mt-4">
     <table class="table table-striped">
     <thead>
         <tr>   
-            <th>titulos 0</th> 
-            <th>titulos 1</th> 
-            <th>titulos 2</th> 
+            <th>Nombre</th> 
+            <th>Nombre del Archivo</th> 
+            <th>Tamaño</th> 
+            <th>Estado</th> 
+            <th>Acciones</th> 
 </tr>
     </thead> 
     <tbody>
-       <tr>
-       <td> datos  0 </td> 
-       <td> datos  1 </td> 
-       <td> datos   2</td> 
-       </tr> 
+      
+        @forelse($documentos as $doc)
+         <tr>
+           <td>  {{ $doc->nombre }}</td>
+           <td>  {{ $doc->nombre_archivo }}</td>
+           <td>  {{ number_format($doc->tamano / 1024, 1) }} KB</td>
+           <td>  {{ $doc->estado }}</td>
+           <td> <a href="{{ route('documentos.descargar', $doc->id) }}" title="descargar pdf"><button>PDF</button> </a>
+
+
+            <form method="POST" action="{{ route('documentos.destroy', $doc->id) }}"
+                onsubmit="return confirm('¿Eliminar el documento {{ $doc->nombre }}?')">
+                @csrf
+                @method('DELETE')
+                <button type="submit" class="btn btn-sm btn-danger">Eliminar</button>
+            </form>
+
+            </td>
+           </tr> 
+           @empty   
+                <tr>
+                    <td colspan="5" class="text-center text-muted">
+                        No hay documentos registrados.
+                    </td>
+                </tr>
+            @endforelse
+      
 </tbody>
     </table>
+    <div class="mt-4">
+        {{ $documentos->links() }}
+    </div>
 </div>
+
+
+
 @endsection
