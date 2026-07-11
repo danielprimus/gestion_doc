@@ -1,6 +1,6 @@
 import os
 import tempfile
-from flask import Blueprint, request, jsonify, send_file
+from flask import Blueprint, request, jsonify, send_file, current_app
 from .validaciones import validar_pdf, validar_imagen
 from .marca_agua import aplicar_marca_agua
 
@@ -27,7 +27,15 @@ def watermark():
         pdf_file.save(pdf_path)
         watermark_image.save(img_path)
 
-        aplicar_marca_agua(pdf_path, img_path, out_path)
+        # Un PDF corrupto hace que pypdf lance excepcion.
+        try:
+            aplicar_marca_agua(pdf_path, img_path, out_path)
+        except Exception:
+            current_app.logger.exception("Fallo al aplicar la marca de agua")
+            return jsonify({
+                "ok": False,
+                "error": "No se pudo procesar el PDF. Verifique que no este danado ni protegido."
+            }), 422
 
         return send_file(
             out_path,
